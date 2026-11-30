@@ -22,7 +22,7 @@ jobs:
         run: go test ./... -race -coverprofile=./cover.out -covermode=atomic -coverpkg=./...
 
       - name: Generate coverage badge
-        uses: vladopajic/go-test-coverage/action/source@def194de52e1f1a32b000fab870ffa05a66c4258 # v2.22.0
+        uses: vladopajic/go-test-coverage/action/source@ea9375dbb658d88563d407afcf2a02463c81edea # v2.23.1
         with:
           config: ./.testcoverage.yml
           git-branch: badges
