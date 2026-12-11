@@ -59,9 +59,9 @@ func Test_E2E_DiskUsage_ContentMix(t *testing.T) {
 
 	// Unlinked files, scattered across every leaf directory.
 	for _, leafDir := range leafDirs {
-		numFiles := e2eFilesPerLeafMin + int(dprng.UInt32N(e2eFilesPerLeafMax-e2eFilesPerLeafMin+1))
+		numFiles := e2eFilesPerLeafMin + int(dprng.Uint32N(e2eFilesPerLeafMax-e2eFilesPerLeafMin+1))
 		for f := range numFiles {
-			size := int(dprng.UInt32N(e2eMaxFileSize))
+			size := int(dprng.Uint32N(e2eMaxFileSize))
 			path := filepath.Join(leafDir, fmt.Sprintf("file%d", f))
 			if err := createE2EFile(path, size); err != nil {
 				t.Fatalf("failed to create file %s: %v", path, err)
@@ -75,9 +75,9 @@ func Test_E2E_DiskUsage_ContentMix(t *testing.T) {
 	// is counted as "linked" once its own link count is > 1 - see
 	// stats_test.go's Test_du4 for the same accounting.
 	for g := range e2eNumHardlinkGroups {
-		leafDir := leafDirs[dprng.UInt32N(uint32(len(leafDirs)))]
-		size := int(dprng.UInt32N(e2eMaxFileSize))
-		numLinks := e2eHardlinkMinLinks + int(dprng.UInt32N(e2eHardlinkMaxLinks-e2eHardlinkMinLinks+1))
+		leafDir := leafDirs[dprng.Uint32N(uint32(len(leafDirs)))]
+		size := int(dprng.Uint32N(e2eMaxFileSize))
+		numLinks := e2eHardlinkMinLinks + int(dprng.Uint32N(e2eHardlinkMaxLinks-e2eHardlinkMinLinks+1))
 
 		base := filepath.Join(leafDir, fmt.Sprintf("hardlink_base%d", g))
 		if err := createE2EFile(base, size); err != nil {
@@ -96,7 +96,7 @@ func Test_E2E_DiskUsage_ContentMix(t *testing.T) {
 	// Symlinks. The target need not exist - only the symlink entry itself is
 	// classified (via its own file mode), not what it points to.
 	for s := range e2eNumSymlinks {
-		leafDir := leafDirs[dprng.UInt32N(uint32(len(leafDirs)))]
+		leafDir := leafDirs[dprng.Uint32N(uint32(len(leafDirs)))]
 		link := filepath.Join(leafDir, fmt.Sprintf("symlink%d", s))
 		if err := os.Symlink("/nonexistent-e2e-target", link); err != nil {
 			t.Fatalf("failed to create symlink %s: %v", link, err)
@@ -106,7 +106,7 @@ func Test_E2E_DiskUsage_ContentMix(t *testing.T) {
 
 	// Named pipes (FIFOs).
 	for p := range e2eNumNamedPipes {
-		leafDir := leafDirs[dprng.UInt32N(uint32(len(leafDirs)))]
+		leafDir := leafDirs[dprng.Uint32N(uint32(len(leafDirs)))]
 		pipePath := filepath.Join(leafDir, fmt.Sprintf("pipe%d", p))
 		if err := syscall.Mkfifo(pipePath, 0644); err != nil {
 			t.Fatalf("failed to create named pipe %s: %v", pipePath, err)
@@ -116,9 +116,9 @@ func Test_E2E_DiskUsage_ContentMix(t *testing.T) {
 
 	// Permission-denied files: readable parent directory, unreadable file.
 	for p := range e2eNumPermDeniedFiles {
-		leafDir := leafDirs[dprng.UInt32N(uint32(len(leafDirs)))]
+		leafDir := leafDirs[dprng.Uint32N(uint32(len(leafDirs)))]
 		path := filepath.Join(leafDir, fmt.Sprintf("noperm_file%d", p))
-		if err := createE2EFile(path, int(dprng.UInt32N(e2eMaxFileSize))); err != nil {
+		if err := createE2EFile(path, int(dprng.Uint32N(e2eMaxFileSize))); err != nil {
 			t.Fatalf("failed to create file %s: %v", path, err)
 		}
 		if err := os.Chmod(path, 0000); err != nil {
@@ -131,7 +131,7 @@ func Test_E2E_DiskUsage_ContentMix(t *testing.T) {
 	// Permission-denied directories: empty, then made unreadable, so nothing
 	// inside them needs to be (or could be) accounted for.
 	for d := range e2eNumPermDeniedDirs {
-		leafDir := leafDirs[dprng.UInt32N(uint32(len(leafDirs)))]
+		leafDir := leafDirs[dprng.Uint32N(uint32(len(leafDirs)))]
 		path := filepath.Join(leafDir, fmt.Sprintf("noperm_dir%d", d))
 		mustMkdirAllE2E(t, path)
 		if err := os.Chmod(path, 0000); err != nil {

@@ -70,13 +70,13 @@ func Test_E2E_PruneDirectory_Breadth(t *testing.T) {
 
 	for dayOffset := 0; dayOffset <= e2eSpanDays; dayOffset++ {
 		day := referenceNow.AddDate(0, 0, -dayOffset)
-		if dayOffset > 1 && dprng.UInt32N(e2eGapDayChance) == 0 {
+		if dayOffset > 1 && dprng.Uint32N(e2eGapDayChance) == 0 {
 			continue // simulate an occasional day with no backups at all
 		}
-		numDirs := e2eMinDirsPerDay + int(dprng.UInt32N(e2eMaxDirsPerDay-e2eMinDirsPerDay+1))
+		numDirs := e2eMinDirsPerDay + int(dprng.Uint32N(e2eMaxDirsPerDay-e2eMinDirsPerDay+1))
 		for range numDirs {
-			hour := int(dprng.UInt32N(24))
-			minute := int(dprng.UInt32N(60))
+			hour := int(dprng.Uint32N(24))
+			minute := int(dprng.Uint32N(60))
 			mkBackupDir(time.Date(day.Year(), day.Month(), day.Day(), hour, minute, 0, 0, time.UTC))
 		}
 	}
